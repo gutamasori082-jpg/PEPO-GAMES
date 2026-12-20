@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="am">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <title>PEPO GAMES</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">P</span><span>PEPO <b>GAMES</b></span></div>
+    <select id="language" aria-label="Choose language">
+      <option value="am">1. አማርኛ</option>
+      <option value="om">2. Afaan Oromoo</option>
+      <option value="en">3. English</option>
+    </select>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow" data-i18n="welcome">እንኳን ወደ PEPO GAMES በደህና መጡ</p>
+      <h1>PEPO <span>GAMES</span></h1>
+      <p data-i18n="subtitle">13 አዝናኝ ጨዋታዎች በአንድ ቦታ</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="#games" data-i18n="play">ጨዋታ ጀምር</a>
+        <a class="secondary-btn" href="#wallet" data-i18n="wallet">Wallet</a>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><span data-i18n="balance">የእርስዎ ነጥብ</span><strong id="balance">20</strong><small data-i18n="demo">Demo Points</small></article>
+      <article class="stat-card"><span data-i18n="bonus">የመጀመሪያ ቦነስ</span><strong>+20</strong><small data-i18n="once">Demo points ብቻ</small></article>
+    </section>
+
+    <section id="games" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">PEPO ARCADE</p><h2 data-i18n="allgames">ሁሉም ጨዋታዎች</h2></div>
+        <span class="count">13 GAMES</span>
+      </div>
+      <div id="game-grid" class="game-grid"></div>
+    </section>
+
+    <section id="wallet" class="section wallet-panel">
+      <div><p class="eyebrow" data-i18n="account">ACCOUNT</p><h2 data-i18n="walletTitle">የነጥብ ቦርሳ</h2><p data-i18n="walletDesc">ይህ የሙከራ ቦርሳ ነው። ነጥቦቹ ገንዘብ አይደሉም።</p></div>
+      <div class="wallet-value"><strong id="wallet-balance">20</strong><span data-i18n="demo">Demo Points</span></div>
+    </section>
+
+    <section class="section profile-panel">
+      <div class="avatar">P</div><div><h2>PEPO GAMES</h2><p data-i18n="profileDesc">የእንግዳ መገለጫ</p></div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 PEPO GAMES</span><span data-i18n="footer">ለመዝናናት ብቻ • እውነተኛ ገንዘብ የለም</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
