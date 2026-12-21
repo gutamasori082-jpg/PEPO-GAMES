@@ -1,58 +1,256 @@
-<!doctype html>
-<html lang="am">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07130f">
-  <title>PEPO GAMES</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEPO GAMES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061522;color:white;font-family:Arial,sans-serif}
+header{background:#101f36;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;color:#65f3a5}
+.balance{background:#172d4b;padding:10px 15px;border-radius:14px}
+main{padding:16px;padding-bottom:100px}
+.page{display:none}.page.active{display:block}
+h2{font-size:21px}
+.panel{background:#10263b;border:1px solid #24415d;border-radius:18px;padding:17px;margin:14px 0}
+.big{font-size:30px;font-weight:bold;color:#72efa8}
+button{border:0;border-radius:12px;padding:13px 17px;background:linear-gradient(120deg,#65e8a4,#687bff);color:#061522;font-weight:bold;font-size:15px;cursor:pointer}
+input,select{width:100%;padding:14px;margin:8px 0 15px;border-radius:10px;border:1px solid #36506b;background:#081a2b;color:white;font-size:15px}
+label{color:#b9c9dc;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{background:#142c43;padding:22px 10px;border-radius:15px;text-align:center;border:1px solid #294761}
+.game b{display:block;margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#07101f;border-top:1px solid #243b55;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 4px}
+nav button{background:transparent;color:#aabbd0;padding:9px 2px;font-size:12px}
+nav button.selected{background:#657cff;color:white}
+.notice{color:#b7c8dc;font-size:13px;line-height:1.6}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #29415a}
+.green{color:#70edaa}
+.small{font-size:12px;color:#aabbd0}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark">P</span><span>PEPO <b>GAMES</b></span></div>
-    <select id="language" aria-label="Choose language">
-      <option value="am">1. አማርኛ</option>
-      <option value="om">2. Afaan Oromoo</option>
-      <option value="en">3. English</option>
-    </select>
-  </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow" data-i18n="welcome">እንኳን ወደ PEPO GAMES በደህና መጡ</p>
-      <h1>PEPO <span>GAMES</span></h1>
-      <p data-i18n="subtitle">13 አዝናኝ ጨዋታዎች በአንድ ቦታ</p>
-      <div class="hero-actions">
-        <a class="primary-btn" href="#games" data-i18n="play">ጨዋታ ጀምር</a>
-        <a class="secondary-btn" href="#wallet" data-i18n="wallet">Wallet</a>
-      </div>
-    </section>
+<header>
+  <div class="logo">🎮 PEPO GAMES</div>
+  <div class="balance">⭐ <span id="topPoints">500</span> Points</div>
+</header>
 
-    <section class="stats">
-      <article class="stat-card"><span data-i18n="balance">የእርስዎ ነጥብ</span><strong id="balance">20</strong><small data-i18n="demo">Demo Points</small></article>
-      <article class="stat-card"><span data-i18n="bonus">የመጀመሪያ ቦነስ</span><strong>+20</strong><small data-i18n="once">Demo points ብቻ</small></article>
-    </section>
+<main>
 
-    <section id="games" class="section">
-      <div class="section-heading">
-        <div><p class="eyebrow">PEPO ARCADE</p><h2 data-i18n="allgames">ሁሉም ጨዋታዎች</h2></div>
-        <span class="count">13 GAMES</span>
-      </div>
-      <div id="game-grid" class="game-grid"></div>
-    </section>
+<section id="home" class="page active">
+<h2>🏠 HOME</h2>
+<div class="panel">
+  <div class="small">WALLET BALANCE — DEMO ONLY</div>
+  <div class="big"><span id="homePoints">500</span> Points</div>
+  <p class="notice">Points shaakalaaf qofa. Qarshii dhugaa miti; jijjiiruun ykn baasuun hin danda'amu.</p>
+  <div class="grid">
+    <button onclick="showPage('deposit')">＋ Deposit</button>
+    <button onclick="showPage('withdraw')">↗ Withdraw</button>
+  </div>
+</div>
+<div class="grid">
+  <div class="game" onclick="showPage('games')">🎮<b>GAMES</b></div>
+  <div class="game" onclick="showPage('profile')">👤<b>PROFILE</b></div>
+  <div class="game" onclick="showPage('transaction')">📋<b>TRANSACTION</b></div>
+  <div class="game" onclick="showPage('help')">💬<b>HELP</b></div>
+</div>
+<div class="panel">
+<h3>🎁 Invite Friends</h3>
+<p class="notice">Nama tokko affeeruun shaakala keessatti 20 Demo Points argachuu dandeessa.</p>
+<button onclick="inviteFriend()">Invite Link Copy</button>
+<p id="inviteStatus" class="small"></p>
+</div>
+</section>
 
-    <section id="wallet" class="section wallet-panel">
-      <div><p class="eyebrow" data-i18n="account">ACCOUNT</p><h2 data-i18n="walletTitle">የነጥብ ቦርሳ</h2><p data-i18n="walletDesc">ይህ የሙከራ ቦርሳ ነው። ነጥቦቹ ገንዘብ አይደሉም።</p></div>
-      <div class="wallet-value"><strong id="wallet-balance">20</strong><span data-i18n="demo">Demo Points</span></div>
-    </section>
+<section id="games" class="page">
+<h2>🎮 GAMES</h2>
+<div class="grid">
+  <div class="game" onclick="playGame('Bingo')">🔵<b>Bingo</b></div>
+  <div class="game" onclick="playGame('Aviator Demo')">✈️<b>Aviator Demo</b></div>
+  <div class="game" onclick="playGame('Mines Demo')">💎<b>Mines Demo</b></div>
+  <div class="game" onclick="playGame('Coin Flip')">🪙<b>Coin Flip</b></div>
+  <div class="game" onclick="playGame('Lucky Wheel')">🎡<b>Lucky Wheel</b></div>
+  <div class="game" onclick="playGame('Memory Cards')">🧠<b>Memory Cards</b></div>
+</div>
+<div class="panel notice">Taphawwan kun shaakalaaf qofa. Qarshii seensaa ykn badhaasa qarshii hin qabu.</div>
+</section>
 
-    <section class="section profile-panel">
-      <div class="avatar">P</div><div><h2>PEPO GAMES</h2><p data-i18n="profileDesc">የእንግዳ መገለጫ</p></div>
-    </section>
-  </main>
+<section id="deposit" class="page">
+<h2>＋ DEPOSIT</h2>
+<div class="panel">
+<p class="notice">Shaakala deposit — qarshii dhugaa hin ergin.</p>
+<label>Mala shaakalaa</label>
+<select id="depositMethod">
+<option>Telebirr (Simulation)</option>
+<option>Awash Bank (Simulation)</option>
+</select>
+<label>Amount — Demo Points</label>
+<input id="depositAmount" type="number" min="100" placeholder="Minimum 100 points">
+<button onclick="depositDemo()">Submit Demo Deposit</button>
+<p id="depositMessage" class="notice"></p>
+</div>
+</section>
 
-  <footer><span>© 2026 PEPO GAMES</span><span data-i18n="footer">ለመዝናናት ብቻ • እውነተኛ ገንዘብ የለም</span></footer>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="script.js"></script>
+<section id="withdraw" class="page">
+<h2>↗ WITHDRAW</h2>
+<div class="panel">
+<p class="notice">Kun shaakala qofa. Baankii ykn Telebirr irratti kaffaltii hin raawwatu.</p>
+<label>Mala shaakalaa</label>
+<select>
+<option>Telebirr (Simulation)</option>
+<option>Bank (Simulation)</option>
+</select>
+<label>Account Name</label>
+<input id="withdrawName" placeholder="Maqaa fakkeenyaa">
+<label>Account Number</label>
+<input id="withdrawAccount" placeholder="Lakkoofsa fakkeenyaa">
+<label>Amount — Demo Points</label>
+<input id="withdrawAmount" type="number" min="200" placeholder="Minimum 200 points">
+<button onclick="withdrawDemo()">Submit Demo Request</button>
+<p id="withdrawMessage" class="notice"></p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>👤 PROFILE</h2>
+<div class="panel">
+<div style="font-size:50px;text-align:center">👤</div>
+<label>Username</label>
+<input id="username" placeholder="Maqaa kee">
+<label>Profile ID</label>
+<input value="PEPO-USER-001" disabled>
+<button onclick="saveProfile()">Save Profile</button>
+<p id="profileMessage" class="notice"></p>
+</div>
+<div class="panel">
+<h3>🎁 Referral</h3>
+<p class="notice">Nama haaraa affeeruun 20 Demo Points argachuu dandeessa. Points kun qarshii miti.</p>
+<button onclick="inviteFriend()">Copy Invite Link</button>
+<p id="referralLink" class="small"></p>
+</div>
+</section>
+
+<section id="transaction" class="page">
+<h2>📋 TRANSACTION HISTORY</h2>
+<div class="panel" id="history">
+<p class="notice">Ammaaf transaction hin jiru.</p>
+</div>
+</section>
+
+<section id="help" class="page">
+<h2>💬 HELP CENTER</h2>
+<div class="panel">
+<h3>PEPO GAMES Support</h3>
+<p class="notice">Gaaffii website kana irratti qabdu asitti barreessi.</p>
+<input id="helpText" placeholder="Gaaffii kee barreessi">
+<button onclick="sendHelp()">Send Message</button>
+<p id="helpMessage" class="notice"></p>
+</div>
+</section>
+
+</main>
+
+<nav>
+<button class="selected" id="nav-home" onclick="showPage('home')">🏠<br>HOME</button>
+<button id="nav-games" onclick="showPage('games')">🎮<br>GAMES</button>
+<button id="nav-profile" onclick="showPage('profile')">👤<br>PROFILE</button>
+<button id="nav-help" onclick="showPage('help')">💬<br>HELP</button>
+</nav>
+
+<script>
+let points=500;
+let history=[];
+
+function updatePoints(){
+ document.getElementById("topPoints").textContent=points;
+ document.getElementById("homePoints").textContent=points;
+}
+
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(name).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("selected"));
+ let nav=document.getElementById("nav-"+name);
+ if(nav)nav.classList.add("selected");
+}
+
+function addHistory(type,amount){
+ history.unshift({type,amount,date:new Date().toLocaleString()});
+ let box=document.getElementById("history");
+ box.innerHTML="";
+ history.forEach(item=>{
+  let row=document.createElement("div");
+  row.className="row";
+  row.innerHTML="<span>"+item.type+"</span><span class='green'>"+item.amount+" points</span>";
+  box.appendChild(row);
+  let date=document.createElement("div");
+  date.className="small";
+  date.textContent=item.date;
+  box.appendChild(date);
+ });
+}
+
+function depositDemo(){
+ let amount=Number(document.getElementById("depositAmount").value);
+ let msg=document.getElementById("depositMessage");
+ if(!Number.isFinite(amount)||amount<100){
+  msg.textContent="Minimum 100 Demo Points galchi.";
+  return;
+ }
+ points+=amount;
+ updatePoints();
+ addHistory("Demo Deposit",amount);
+ msg.textContent="Shaakala milkaa'e. Points dabalame.";
+}
+
+function withdrawDemo(){
+ let amount=Number(document.getElementById("withdrawAmount").value);
+ let name=document.getElementById("withdrawName").value.trim();
+ let account=document.getElementById("withdrawAccount").value.trim();
+ let msg=document.getElementById("withdrawMessage");
+ if(!name||!account){msg.textContent="Maqaa fi account fakkeenyaa guuti.";return;}
+ if(!Number.isFinite(amount)||amount<200){msg.textContent="Minimum 200 Demo Points.";return;}
+ if(amount>points){msg.textContent="Demo Points gahaa hin qabdu.";return;}
+ points-=amount;
+ updatePoints();
+ addHistory("Demo Withdraw Request",amount);
+ msg.textContent="Gaaffiin shaakalaaf galmaa'e. Kaffaltiin dhugaa hin raawwatamne.";
+}
+
+function saveProfile(){
+ let name=document.getElementById("username").value.trim();
+ document.getElementById("profileMessage").textContent=
+ name?"Profile kee shaakalaaf olkaa'ame: "+name:"Maqaa kee galchi.";
+}
+
+function playGame(name){
+ alert(name+" — Game shaakalaaf qofa. Taphni kun amma demo dha.");
+}
+
+function inviteFriend(){
+ let link=location.href.split("#")[0]+"?ref=PEPO-USER-001";
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(link).then(()=>{
+   document.getElementById("inviteStatus").textContent="Invite link copy ta'e.";
+   document.getElementById("referralLink").textContent=link;
+  }).catch(()=>showLink(link));
+ }else showLink(link);
+}
+function showLink(link){
+ document.getElementById("inviteStatus").textContent=link;
+ document.getElementById("referralLink").textContent=link;
+}
+
+function sendHelp(){
+ let msg=document.getElementById("helpText").value.trim();
+ document.getElementById("helpMessage").textContent=
+ msg?"Ergaan kee browser kana keessatti qofa mul'ata. Support server hin jiru.":"Gaaffii kee barreessi.";
+}
+
+updatePoints();
+</script>
 </body>
 </html>
